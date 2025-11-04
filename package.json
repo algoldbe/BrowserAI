@@ -1,0 +1,21 @@
+{
+  "name": "voice-dictation-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for voice dictation using Groq's Whisper v3",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "chrome-extension",
+    "voice-dictation",
+    "speech-to-text",
+    "groq",
+    "whisper"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/algoldbe/BrowserAI"
+  }
+}

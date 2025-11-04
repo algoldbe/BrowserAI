@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 5px;
+        }
+        button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #2E5C8A;
+        }
+        .instructions {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Voice Dictation Icon Generator</h1>
+
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click "Generate All Icons" button below</li>
+            <li>Right-click each icon and select "Save image as..."</li>
+            <li>Save each icon with its corresponding filename (icon16.png, icon32.png, etc.)</li>
+            <li>Save all icons to the <code>icons/</code> directory</li>
+        </ol>
+    </div>
+
+    <button onclick="generateAllIcons()">Generate All Icons</button>
+
+    <div id="icon-container"></div>
+
+    <script>
+        function drawMicrophoneIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const center = size / 2;
+            const scale = size / 24;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+
+            // Draw circle background
+            ctx.beginPath();
+            ctx.arc(center, center, size / 2 - 1, 0, 2 * Math.PI);
+            ctx.fillStyle = '#4A90E2';
+            ctx.fill();
+            ctx.strokeStyle = '#2E5C8A';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Draw microphone
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 1.5 * scale;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Microphone capsule
+            const micWidth = 3 * scale;
+            const micHeight = 4 * scale;
+            const micTop = center - 2 * scale;
+
+            ctx.beginPath();
+            ctx.roundRect(center - micWidth, micTop, micWidth * 2, micHeight, micWidth);
+            ctx.fill();
+
+            // Microphone arc
+            ctx.beginPath();
+            ctx.arc(center, micTop + micHeight, 3 * scale, 0, Math.PI);
+            ctx.stroke();
+
+            // Microphone stand
+            ctx.beginPath();
+            ctx.moveTo(center, micTop + micHeight);
+            ctx.lineTo(center, center + 5 * scale);
+            ctx.stroke();
+
+            // Microphone base
+            ctx.beginPath();
+            ctx.moveTo(center - 2 * scale, center + 5 * scale);
+            ctx.lineTo(center + 2 * scale, center + 5 * scale);
+            ctx.stroke();
+        }
+
+        function generateIcon(size, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+
+            drawMicrophoneIcon(canvas, size);
+
+            const container = document.getElementById('icon-container');
+            const preview = document.createElement('div');
+            preview.className = 'icon-preview';
+
+            const img = document.createElement('img');
+            img.src = canvas.toDataURL('image/png');
+            img.alt = filename;
+
+            const label = document.createElement('div');
+            label.textContent = filename;
+
+            const downloadBtn = document.createElement('button');
+            downloadBtn.textContent = 'Download';
+            downloadBtn.onclick = () => {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+
+            preview.appendChild(img);
+            preview.appendChild(label);
+            preview.appendChild(downloadBtn);
+            container.appendChild(preview);
+        }
+
+        function generateAllIcons() {
+            document.getElementById('icon-container').innerHTML = '';
+            generateIcon(16, 'icon16.png');
+            generateIcon(32, 'icon32.png');
+            generateIcon(48, 'icon48.png');
+            generateIcon(128, 'icon128.png');
+        }
+
+        // Polyfill for roundRect if not available
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+
+        // Auto-generate on load
+        window.onload = generateAllIcons;
+    </script>
+</body>
+</html>

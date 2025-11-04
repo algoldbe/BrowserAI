@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Dictation Settings</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+        <line x1="12" y1="19" x2="12" y2="23"></line>
+        <line x1="8" y1="23" x2="16" y2="23"></line>
+      </svg>
+      <h1>Voice Dictation</h1>
+    </div>
+
+    <div class="settings">
+      <div class="form-group">
+        <label for="apiKey">Groq API Key *</label>
+        <div class="input-with-button">
+          <input
+            type="password"
+            id="apiKey"
+            placeholder="Enter your Groq API key"
+            autocomplete="off"
+          />
+          <button type="button" id="toggleApiKey" class="toggle-password" title="Show/Hide API key">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <small>
+          Don't have a key? <a href="https://console.groq.com/" target="_blank">Get one here</a>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Language</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="es">Spanish (Español)</option>
+          <option value="fr">French (Français)</option>
+          <option value="de">German (Deutsch)</option>
+          <option value="it">Italian (Italiano)</option>
+          <option value="pt">Portuguese (Português)</option>
+          <option value="nl">Dutch (Nederlands)</option>
+          <option value="pl">Polish (Polski)</option>
+          <option value="ru">Russian (Русский)</option>
+          <option value="zh">Chinese (中文)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="ko">Korean (한국어)</option>
+        </select>
+        <small>Select your preferred dictation language</small>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <div class="readonly-field">
+          <strong>Whisper Large V3</strong>
+          <small>Latest and most accurate Whisper model by OpenAI</small>
+        </div>
+      </div>
+
+      <div class="status-message" id="statusMessage"></div>
+
+      <button type="button" id="saveBtn" class="btn-primary">
+        Save Settings
+      </button>
+
+      <button type="button" id="testBtn" class="btn-secondary">
+        Test API Key
+      </button>
+    </div>
+
+    <div class="footer">
+      <div class="usage-info">
+        <h3>How to use:</h3>
+        <ol>
+          <li>Enter your Groq API key above</li>
+          <li>Select your language</li>
+          <li>Click Save Settings</li>
+          <li>Navigate to any webpage</li>
+          <li>Click the microphone icon in any text field</li>
+          <li>Speak and click again to stop</li>
+        </ol>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/algoldbe/BrowserAI" target="_blank">GitHub</a>
+        <span>•</span>
+        <a href="https://console.groq.com/docs" target="_blank">Groq Docs</a>
+        <span>•</span>
+        <span class="version">v1.0.0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
